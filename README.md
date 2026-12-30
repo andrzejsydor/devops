@@ -36,13 +36,13 @@ Hands-on collection of Docker and Docker Compose stacks, container security note
 
 > Useful reference: [Docker HEALTHCHECK reference](https://docs.docker.com/engine/reference/builder/#healthcheck)
 
-# Creating Containers:
+## Creating Containers
 
-## Run a command in a new container:
+### Run a command in a new container
 
 `docker container run [OPTIONS] IMAGE [COMMAND] [ARG...]`
 
-### Flags:
+#### Flags
 
 [https://docs.docker.com/engine/reference/commandline/container_run/](https://docs.docker.com/engine/reference/commandline/container_run/)
 
@@ -63,29 +63,29 @@ Hands-on collection of Docker and Docker Compose stacks, container security note
 
 
 
-## Environment variables
+### Environment variables
 
 Use the `-e`, `--env`, and `--env-file` flags to set simple (non-array) environment variables in the container you’re running, or overwrite variables that are defined in the Dockerfile of the image you’re running.
 
-https://docs.docker.com/engine/reference/commandline/run/#set-environment-variables--e---env---env-file#set-environment-variables--e---env---env-file
+https://docs.docker.com/engine/reference/commandline/run/#set-environment-variables--e---env---env-file
 
-## Example:
+### Example
 
-```
-docker container run --rm -dit -name myCont alpine
+```bash
+docker container run --rm -dit --name myCont alpine
 ```
 
-```
+```bash
 docker run -e MYVAR1 --env MYVAR2=foo --env-file ./env.list
 ```
 
-# Container Commands
+## Container Commands
 
-## docker container
+### docker container
 
 Manage containers
 
-```none
+```bash
 docker container COMMAND
 ```
 
@@ -100,15 +100,15 @@ https://docs.docker.com/engine/reference/commandline/container/
 
 Example:
 
-`docker ls -a`
+`docker container ls -a`
 
 `docker ps --format 'table {{.ID}}\t{{.Image}}\t{{.Status}}'`
 
-## docker attach
+### docker attach
 
 Attach local standard input, output, and error streams to a running container
 
-```none
+```bash
 docker attach [OPTIONS] CONTAINER
 ```
 
@@ -118,7 +118,7 @@ Example:
 
 `docker attach <CONTAINER>`
 
-## Run a command in a running container:
+### Run a command in a running container
 
 `docker exec [OPTIONS] CONTAINER COMMAND [ARG...]`
 
@@ -130,19 +130,17 @@ Example:
 
 `docker exec -it <CONTAINER> sh -c ls`
 
-# Images:
+## Images
 
-## docker images
+### docker images
 
 List images
 
-```none
+```bash
 docker images [OPTIONS] [REPOSITORY[:TAG]]
 ```
 
 https://docs.docker.com/engine/reference/commandline/images/
-
-
 
 Example:
 
@@ -152,11 +150,11 @@ Example:
 
 `docker images image*`
 
-## docker image
+### docker image
 
 Manage images
 
-```none
+```bash
 docker image COMMAND
 ```
 
@@ -176,7 +174,7 @@ Example:
 
 
 
-# Logs
+## Logs
 
 Fetch the logs of a container
 
@@ -197,7 +195,7 @@ Example:
 
 
 
-# COMMIT
+## Commit
 
 Create a new image from a container’s changes
 
@@ -216,18 +214,18 @@ Example:
 
 `docker commit -c "ENV PROFILE prod" -m 'production profile' <CONTAINER_ID> <IMAGE_ID>`
 
-# MANAGING VOLUME
+## Managing Volumes
 
 https://docs.docker.com/storage/volumes/
 
-## docker volume
+### docker volume
 
 Manage volumes
 
 https://docs.docker.com/engine/reference/commandline/volume/
 
-```dockerfile
-docker volume COMMAND COMMAND
+```bash
+docker volume COMMAND
 ```
 
 | cmd       |                                 |
@@ -239,38 +237,35 @@ docker volume COMMAND COMMAND
 | `inspect` | Get detailed about a volume     |
 | `prune`   | Remove all unused local volumes |
 
-## Mount volume
+### Mount volume
 
 https://docs.docker.com/engine/reference/commandline/run/#mount-volume--v---read-only
 
-```dockerfile
+```bash
 docker container run -v <SOURCE>:<TARGET> <IMAGE>
 docker run --rm -v $(pwd)/a.txt:/home/a.txt alpine sh -c 'ls /home'
 ```
 
-
-## Add bind mounts or volumes
+### Add bind mounts or volumes
 
 https://docs.docker.com/engine/reference/commandline/run/#add-bind-mounts-or-volumes-using-the---mount-flag
 
-```dockerfile
+```bash
 docker container run --mount type=bind,source=<SOURCE>,target=<TARGET> <IMAGE>
 ```
 
-## Example
+### Example
 
-```dockerfile
+```bash
 docker volume create <VOLUME_NAME>
 docker run -v <VOLUME_NAME> <IMAGE>
 ```
 
-
-
-# NETWROK
+## Managing Networks
 
 https://docs.docker.com/network/
 
-## docker network
+### docker network
 
 Manage networks
 
@@ -288,15 +283,15 @@ Manage networks
 | [docker network prune](https://docs.docker.com/engine/reference/commandline/network_prune/) | Remove all unused networks                           |
 | [docker network rm](https://docs.docker.com/engine/reference/commandline/network_rm/) | Remove one or more networks                          |
 
-## Connect a container to a network
+### Connect a container to a network
 
 https://docs.docker.com/engine/reference/commandline/run/#connect-a-container-to-a-network---network
 
 When you start a container use the `--network` flag to connect it to a network.
 
-## Example
+### Example
 
-```dockerfile
+```bash
 docker network create <NETWORK>
 docker network ls
 docker run --network <NETWORK> <IMAGE>
@@ -304,7 +299,7 @@ docker network inspect <NETWORK>
 docker rm <NETWORK>
 ```
 
-# TAG
+## Tag
 
 `docker tag SOURCE_IMAGE[:TAG] TARGET_IMAGE[:TAG]`
 
@@ -314,19 +309,17 @@ Example:
 
 `docker tag image:latest image:2`
 
-# BUILD
+## Build
 
-### Building an image:
+### Building an image
 
-```
+```bash
 docker image build [OPTIONS] PATH | URL | -
 ```
 
 https://docs.docker.com/engine/reference/commandline/image_build/
 
-### Useful flags:
-
-
+### Useful flags
 
 | cmd           |        |                                                         |
 | ------------- | ------ | ------------------------------------------------------- |
@@ -337,176 +330,154 @@ https://docs.docker.com/engine/reference/commandline/image_build/
 | `--force-rm`  |        | Always remove intermediate containers                   |
 | `--ulimit`    |        | Ulimit options                                          |
 
-##### 
+### Example
 
-## Example
-
-```
+```bash
 docker image build -t <NAME>:<TAG> .
 docker image build -t <NAME>:<TAG> -f Dockerfile .
 ```
 
+### Building an image from a zip file
 
-
-### Building an image from a zip file:
-
-```
+```bash
 docker image build -t : - < tar.gz
 ```
 
-# Tagging
+## Tagging
 
-##### -t, --tag add a name and an optional tag in the `name:tag` format:
+### `-t`, `--tag` add a name and an optional tag in the `name:tag` format
 
-` docker image build -t <name>:<tag>`
+`docker image build -t <name>:<tag>`
 
-` docker image build --tag <name>:<tag>`
+`docker image build --tag <name>:<tag>`
 
-### Use the commit hash GIT as the image tag:
+### Use the commit hash GIT as the image tag
 
 `git log -1 --pretty=%H`
 
-### Use `docker image tag` to a create a new tagged image:
+### Use `docker image tag` to a create a new tagged image
 
 `docker image tag <SOURCE_IMAGE>:<TAG> <TARGET_IMAGE>:<TAG>`
 
+## Dockerfile
 
-# Dockerfile
+### ENV
 
+The `ENV` instruction sets the environment variable `<key>` to the value `<value>`. This value will be in the environment for all subsequent instructions in the build stage and can be [replaced inline](https://docs.docker.com/engine/reference/builder/#environment-replacement) in many as well.
 
-
-## ENV
-
-The `ENV` instruction sets the environment variable `` to the value ``. This value will be in the environment for all subsequent instructions in the build stage and can be [replaced inline](https://docs.docker.com/engine/reference/builder/#environment-replacement) in many as well.
-
-```
+```dockerfile
 ENV <key> <value>
 ENV <key>=<value> ...
 ```
 
 https://docs.docker.com/engine/reference/builder/#env
 
+#### Example
 
-
-### Example
-
-```
+```dockerfile
 ENV myName John Doe
 ENV myDog Rex The Dog
 ENV myCat fluffy
 ```
 
-
-
-## ARG
+### ARG
 
 The `ARG` instruction defines a variable that users can pass at build-time to the builder with the `docker build` command using the `--build-arg =` flag
 
-```
+```dockerfile
 ARG <name>[=<default value>]
 ```
 
 https://docs.docker.com/engine/reference/builder/#arg
 
-### Example
+#### Example
 
-```
+```dockerfile
 FROM busybox
 USER ${user:-some_user}
 ARG user
 USER $user
 ```
 
-
-# Network
-
 ## Networking Commands
 
-### List networks:
+### List networks
 
 `docker network ls`
 
-### Inspect a network:
+### Inspect a network
 
 `docker network inspect <NAME>`
 
-### Create a network:
+### Create a network
 
 `docker network create <NAME>`
 
-### Removing a network:
+### Removing a network
 
 `docker network rm <NAME>`
 
-### Remove all unused networks:
+### Remove all unused networks
 
 `docker network prune`
 
-### Adding a container to a network:
+### Adding a container to a network
 
 `docker network connect <NETWORK> <CONTAINER>`
 
 `docker container run --name <NAME> -it --network <NETWORK> <IMAGE> <CMD>`
 
-### Removing a container from a network:
+### Removing a container from a network
 
 `docker network disconnect <NETWORK> <CONTAINER>`
 
-### Assigning an IP to a container:
+### Assigning an IP to a container
 
-`docker container run -name <NAME> -it --network <NETWORK> --ip <IP> <IMAGE> <CMD>`
+`docker container run --name <NAME> -it --network <NETWORK> --ip <IP> <IMAGE> <CMD>`
 
+## Docker Hub
 
-
-# Docker Hub
-
-## docker login
+### docker login
 
 Log in to a Docker registry
 
 https://docs.docker.com/engine/reference/commandline/login/
 
-```none
+```bash
 docker login [OPTIONS] [SERVER]
 ```
 
-## docker logout
+### docker logout
 
 Log out from a Docker registry
 
 https://docs.docker.com/engine/reference/commandline/logout/
 
-```none
+```bash
 docker logout [SERVER]
 ```
 
-
-
-# Docker Stats
+## Docker Stats
 
 ### Docker top
 
 `docker container top <NAME>`
 
-### Docker stats:
+### Docker stats
 
 `docker container stats <NAME>`
 
+## Docker System
 
-
-# Docker System
-
-## docker system
+### docker system
 
 Manage Docker
 
 https://docs.docker.com/engine/reference/commandline/system/
 
-```none
+```bash
 docker system COMMAND
 ```
-
-
 
 | Command                                                      | Description                          |
 | ------------------------------------------------------------ | ------------------------------------ |
@@ -515,7 +486,7 @@ docker system COMMAND
 | [docker system info](https://docs.docker.com/engine/reference/commandline/system_info/) | Display system-wide information      |
 | [docker system prune](https://docs.docker.com/engine/reference/commandline/system_prune/) | Remove unused data                   |
 
-# Image Cleanup
+## Image Cleanup
 
 ### Get information about disk usage on a system
 
@@ -529,7 +500,7 @@ docker system COMMAND
 
 `docker image prune`
 
-### Remove all unused images (not useb by a container)
+### Remove all unused images (not used by a container)
 
 `docker image prune -a`
 
@@ -537,7 +508,7 @@ docker system COMMAND
 
 `docker image ls | sort -k7 -h -r`
 
-# Portainer
+## Portainer
 
 https://www.portainer.io/
 
