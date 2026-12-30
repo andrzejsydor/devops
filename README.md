@@ -1,19 +1,40 @@
-# Links
+# DevOps & Containers Labs
 
-[Security Section](_security/README.md)
+Hands-on collection of Docker and Docker Compose stacks, container security notes, Kubernetes and Minikube labs, AWS and Terraform demos, and a practical Docker CLI cheatsheet.
 
-[Commands](commands/README.md)
+## Repository Map
 
-[healthcheck](https://docs.docker.com/engine/reference/builder/#healthcheck)
+| Area | Resources |
+| --- | --- |
+| **Container Security** | [`_security/README.md`](./_security/README.md) — Docker Bench, Trivy vulnerability scanning, Notary content trust |
+| **Docker & Compose Stacks (`dockerlands/`)** | Java ([plain](./dockerlands/java/plain/README.md), [Spring Web](./dockerlands/java/spring_web/README.md)), [Node.js](./dockerlands/nodejs/README.md), [React](./dockerlands/react/README.md), [multi-stage React](./dockerlands/react_builder_stage/README.md), [PostgreSQL](./dockerlands/postgres/README.md), [MySQL](./dockerlands/mysql/README.md), [MySQL with init SQL](./dockerlands/mysql_with_sql/README.md), [MongoDB](./dockerlands/mongodb/README.md), [Neo4j](./dockerlands/neo4j/README.md), [Redis](./dockerlands/redis/README.md), [Adminer](./dockerlands/adminer/README.md), [Nginx](./dockerlands/nginx/README.md), [ELK Stack](./dockerlands/elk/README.md), [Airflow](./dockerlands/airflow/README.md), [WordPress](./dockerlands/wordpress/README.md) |
+| **Docker Compose Workshop** | [`workshop/compose/`](./workshop/compose/) — progressive Compose exercises (networking, Flyway DB migrations, multi-service setups) |
+| **Kubernetes & Minikube** | [`Kubernetes/README.md`](./Kubernetes/README.md), [`Kubernetes/simple-service/`](./Kubernetes/simple-service/README.md), [`Kubernetes/MySQL/`](./Kubernetes/MySQL/README.md), [`minikube.md`](./minikube.md) |
+| **Cloud & IaC** | [`AWS/README.md`](./AWS/README.md) (Elastic Beanstalk / Docker), [`_terraform/README.md`](./_terraform/README.md) (Terraform Docker provider) |
+| **Tooling & Cheatsheets** | [`UI-tools/portainer/`](./UI-tools/portainer/README.md), [`commands/README.md`](./commands/README.md), [`cheatsheets/sh/README.md`](./cheatsheets/sh/README.md), [`registry/README.md`](./registry/README.md), [`_git/README.md`](./_git/README.md) |
 
-[Wiki - old one](https://github.com/andrzejsydor/docker/wiki)
+## Table of Contents
 
-# Git
+- [Repository Map](#repository-map)
+- [Creating Containers](#creating-containers)
+- [Container Commands](#container-commands)
+- [Images](#images)
+- [Logs](#logs)
+- [Commit](#commit)
+- [Managing Volumes](#managing-volumes)
+- [Managing Networks](#managing-networks)
+- [Tag](#tag)
+- [Build](#build)
+- [Tagging](#tagging)
+- [Dockerfile](#dockerfile)
+- [Networking Commands](#networking-commands)
+- [Docker Hub](#docker-hub)
+- [Docker Stats](#docker-stats)
+- [Docker System](#docker-system)
+- [Image Cleanup](#image-cleanup)
+- [Portainer](#portainer)
 
-## Personal access tokens
-
-`git remote set-url origin https://andrzejsydor:<TOKEN>>@github.com/andrzejsydor/devops.git`
-
+> Useful reference: [Docker HEALTHCHECK reference](https://docs.docker.com/engine/reference/builder/#healthcheck)
 
 # Creating Containers:
 
